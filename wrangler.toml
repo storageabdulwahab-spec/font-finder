@@ -1,0 +1,23 @@
+name = "font-finder"
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "public"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "font-finder"
+database_id = "replace-when-we-go-online"
+
+# Settings you can change. Secrets (GEMINI_API_KEY, SALT) are NOT written here.
+[vars]
+AI_PROVIDER = "gemini"
+GEMINI_MODEL = "gemini-3.5-flash-lite"
+GEMINI_BACKUP_MODEL = "gemini-3.1-flash-lite"
+VISITOR_DAILY = "10"
+TOTAL_DAILY_CALLS = "400"
+MONTHLY_BUDGET_USD = "5"
+PRICE_IN = "0"    # dollars per 1 million input tokens (0 on the free plan)
+PRICE_OUT = "0"   # dollars per 1 million output tokens (0 on the free plan)

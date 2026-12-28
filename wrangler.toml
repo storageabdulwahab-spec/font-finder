@@ -9,7 +9,7 @@ binding = "ASSETS"
 [[d1_databases]]
 binding = "DB"
 database_name = "font-finder"
-database_id = "replace-when-we-go-online"
+database_id = "ca8bba6d-de2b-4d00-81e8-b9579dd7f221"
 
 # Settings you can change. Secrets (GEMINI_API_KEY, SALT) are NOT written here.
 [vars]

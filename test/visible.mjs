@@ -1,0 +1,20 @@
+// Checks that the error message is on screen right after drawing a box, when the server has no key.
+import { createRequire } from 'node:module';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+const { chromium } = createRequire(import.meta.url)('playwright');
+const { start } = await import(pathToFileURL(resolve('dev-server.mjs')));
+const server = await start({ AI_PROVIDER: 'gemini' }, 8960);
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 390, height: 700 } });
+await page.setContent('<body style="height:700px;font:40px sans-serif">Hello</body>');
+const png = await page.screenshot();
+await page.goto('http://localhost:8960');
+await page.setInputFiles('#file', { name: 's.png', mimeType: 'image/png', buffer: png });
+await page.waitForTimeout(800);
+await page.click('#whole');
+await page.waitForSelector('#retry:not([hidden])');
+await page.waitForTimeout(800);
+const b = await page.locator('#status').boundingBox();
+console.log('message:', await page.textContent('#message'), '| on screen:', b.y >= 0 && b.y + b.height <= 700);
+await browser.close(); server.close();

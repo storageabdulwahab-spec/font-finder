@@ -22,7 +22,7 @@ button, .download { display:inline-block; border:0; border-radius:12px; backgrou
 #find { width:100%; }
 button.second { background:transparent; color:var(--text); border:2px solid var(--purple); }
 button:disabled { opacity:.5; cursor:default; }
-#status { display:flex; flex-wrap:wrap; align-items:center; gap:10px; background:var(--note); border-radius:12px; padding:14px 16px; margin-bottom:16px; font-weight:600; }
+#status { position:sticky; bottom:8px; z-index:2; box-shadow:0 4px 18px rgba(0,0,0,.35); display:flex; flex-wrap:wrap; align-items:center; gap:10px; background:var(--note); border-radius:12px; padding:14px 16px; margin-bottom:16px; font-weight:600; }
 .spinner { width:20px; height:20px; border:3px solid var(--purple); border-right-color:transparent; border-radius:50%; animation:spin .8s linear infinite; }
 @keyframes spin { to { transform:rotate(360deg); } }
 .result { border:2px solid var(--line); border-radius:14px; padding:14px; margin-bottom:12px; }

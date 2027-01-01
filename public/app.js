@@ -69,10 +69,10 @@ function drawView(box) {
   g.drawImage(image, 0, 0, view.width, view.height);
   if (!box) return;
   g.lineWidth = Math.max(2, view.width / 250);
-  g.strokeStyle = '#ffd43b';
+  g.strokeStyle = '#ffd400';
   g.strokeRect(box.x, box.y, box.w, box.h);
   g.lineWidth /= 2;
-  g.strokeStyle = '#6b2fd6';
+  g.strokeStyle = '#000';
   g.strokeRect(box.x, box.y, box.w, box.h);
 }
 let start = null;
@@ -148,7 +148,7 @@ async function find() {
   clearResults();
   try {
     status('Writing your words in each font…', { busy: true });
-    const original = inkShape(crop);
+    const original = inkShape(crop, { clean: true });
     if (!original) throw new Error('No text was found in your box. Draw the box again.');
     // Practice mode does not know the style or thickness, so it assumes plain text.
     const rows = await pickCandidates(original, text, reading);

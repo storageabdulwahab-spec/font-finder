@@ -1,4 +1,4 @@
-import { FONTS, googleLink } from './fonts.js';
+import { FONTS, FONT_BY_NAME, downloadLink, source } from './fonts.js';
 import { inkShape, makeSheet, padded, pickCandidates } from './match.js';
 
 const $ = (id) => document.getElementById(id);
@@ -205,11 +205,12 @@ function show(list, text, heading) {
     const preview = el('div', text, 'preview');
     preview.style.fontFamily = `"${r.font.name}"`;
     preview.style.fontWeight = r.weight;
-    const link = Object.assign(el('a', 'Download from Google Fonts', 'download'), { href: googleLink(r.font.name), target: '_blank', rel: 'noopener' });
+    const font = FONT_BY_NAME.get(r.font.name);
+    const link = Object.assign(el('a', `Download from ${source(font)}`, 'download'), { href: downloadLink(font), target: '_blank', rel: 'noopener' });
     card.append(preview, link);
     box.append(card);
   });
-  box.append(el('p', `Font Finder cannot promise an exact match. It checks ${FONTS.length} free Google Fonts.`, 'small'));
+  box.append(el('p', `Font Finder cannot promise an exact match. It knows ${FONTS.length} free fonts from Google Fonts and Fontshare.`, 'small'));
   ready('step5', true);
   $('step5').scrollIntoView({ behavior: 'smooth' });
 }

@@ -1,9 +1,9 @@
 // Free, in-browser helpers: draw words in a font, and measure how alike two lines of text look.
-import { FONTS, FONT_BY_NAME, ALWAYS_FOR_SANS, nearestWeight } from './fonts.js';
+import { FONTS, FONT_BY_NAME, ALWAYS_FOR_SANS, nearestWeight, cssLink } from './fonts.js';
 
 const canvas = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
 
-// Download one font from Google Fonts. Returns false if it cannot be loaded.
+// Download one font from Google Fonts or Fontshare. Returns false if it cannot be loaded.
 const loaded = new Map();
 export function loadFont(font, weight) {
   const w = nearestWeight(font, weight);
@@ -12,7 +12,7 @@ export function loadFont(font, weight) {
     const job = new Promise((resolve) => {
       const link = document.createElement('link');
       link.rel = 'stylesheet';
-      link.href = `https://fonts.googleapis.com/css2?family=${font.name.replaceAll(' ', '+')}:wght@${w}&display=swap`;
+      link.href = cssLink(font, w);
       const timer = setTimeout(() => resolve(false), 8000);
       const done = (ok) => { clearTimeout(timer); resolve(ok); };
       link.onerror = () => done(false);
@@ -291,7 +291,7 @@ export async function pickCandidates(original, text, reading) {
   // Second look at the closest ones, with other thicknesses, before choosing.
   const w = reading.weight;
   const around = [w, w - 100, w + 100, w - 200, w + 200];
-  const closest = (await Promise.all(screened.slice(0, 26).map((r) => bestOf(r.font, around, text, original)))).filter(Boolean);
+  const closest = (await Promise.all(screened.slice(0, 44).map((r) => bestOf(r.font, around, text, original)))).filter(Boolean);
   closest.sort((a, b) => b.score - a.score);
 
   const always = reading.style === 'sans' ? ALWAYS_FOR_SANS : [];

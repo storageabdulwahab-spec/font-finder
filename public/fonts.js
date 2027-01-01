@@ -1,4 +1,4 @@
-// The free Google Fonts that Font Finder can suggest, with the weights each one has.
+// The free fonts (Google Fonts and Fontshare) that Font Finder can suggest, with the weights each one has.
 const W = (s) => s.split(' ').map(Number);
 const ALL = W('100 200 300 400 500 600 700 800 900');
 const group = (style, list) => list.map(([name, weights]) => ({ name, style, weights }));
@@ -54,8 +54,83 @@ export const FONTS = [
   ]),
 ];
 
+// Fonts that exist only on Fontshare (ITF Free Font License). They are loaded from Fontshare's own servers.
+const FONTSHARE = [
+  ['Aktura', 'aktura', 'display', W('400')],
+  ['Alpino', 'alpino', 'sans', W('100 300 400 500 700 900')],
+  ['Amulya', 'amulya', 'sans', W('300 400 500 700')],
+  ['Array', 'array', 'display', W('400 600 700')],
+  ['Author', 'author', 'sans', W('200 300 400 500 600 700')],
+  ['Bespoke Sans', 'bespoke-sans', 'sans', W('300 400 500 700 800')],
+  ['Bespoke Serif', 'bespoke-serif', 'serif', W('300 400 500 700 800')],
+  ['Bespoke Slab', 'bespoke-slab', 'serif', W('300 400 500 700 800')],
+  ['Bespoke Stencil', 'bespoke-stencil', 'sans', W('300 400 500 700 800')],
+  ['Bevellier', 'bevellier', 'display', W('100 200 300 400 500 600 700 900')],
+  ['Bonny', 'bonny', 'serif', W('100 300 400 500 700')],
+  ['Boska', 'boska', 'serif', W('200 300 400 500 700 900')],
+  ['Boxing', 'boxing', 'display', W('400')],
+  ['Britney', 'britney', 'script', W('300 400 700')],
+  ['Cabinet Grotesk', 'cabinet-grotesk', 'sans', W('100 200 300 400 500 700 800 900')],
+  ['Chillax', 'chillax', 'sans', W('200 300 400 500 600 700')],
+  ['Chubbo', 'chubbo', 'display', W('200 300 400 500 700')],
+  ['Clash Display', 'clash-display', 'sans', W('200 300 400 500 600 700')],
+  ['Clash Grotesk', 'clash-grotesk', 'sans', W('200 300 400 500 600 700')],
+  ['Comico', 'comico', 'script', W('400')],
+  ['Erode', 'erode', 'serif', W('300 400 500 600 700')],
+  ['Excon', 'excon', 'sans', W('100 300 400 500 700 900')],
+  ['Expose', 'expose', 'sans', W('400 500 700 900')],
+  ['Gambarino', 'gambarino', 'serif', W('400')],
+  ['Gambetta', 'gambetta', 'serif', W('300 400 500 600 700')],
+  ['General Sans', 'general-sans', 'sans', W('200 300 400 500 600 700')],
+  ['Hoover', 'hoover', 'serif', W('100 300 400 500 700')],
+  ['Kihim', 'kihim', 'display', W('400')],
+  ['Kohinoor Zerone', 'kohinoor-zerone', 'display', W('100 200')],
+  ['Kola', 'kola', 'display', W('400')],
+  ['Melodrama', 'melodrama', 'sans', W('300 400 500 600 700')],
+  ['Neco', 'neco', 'serif', W('400 500 700 900')],
+  ['New Title', 'new-title', 'sans', W('200 300 400 500 700')],
+  ['Nippo', 'nippo', 'display', W('200 300 400 500 700')],
+  ['Pally', 'pally', 'sans', W('400 500 700')],
+  ['Panchang', 'panchang', 'sans', W('200 300 400 500 600 700 800')],
+  ['Paquito', 'paquito', 'serif', W('400 500 700')],
+  ['Pilcrow Rounded', 'pilcrow-rounded', 'sans', W('400 500 600 700 900')],
+  ['Plein', 'plein', 'sans', W('300 400 500 700 900')],
+  ['Pramukh Rounded', 'pramukh-rounded', 'sans', W('200 300 400 600 700 800 900')],
+  ['Quilon', 'quilon', 'sans', W('400 500 600 700')],
+  ['RX100', 'rx-100', 'sans', W('400')],
+  ['Ranade', 'ranade', 'sans', W('100 300 400 500 700')],
+  ['Recia', 'recia', 'serif', W('300 400 500 600 700')],
+  ['Rosaline', 'rosaline', 'script', W('400')],
+  ['Rowan', 'rowan', 'serif', W('300 400 500 600 700')],
+  ['Satoshi', 'satoshi', 'sans', W('300 400 500 700 900')],
+  ['Segment', 'segment', 'display', W('400')],
+  ['Sentient', 'sentient', 'serif', W('200 300 400 500 700')],
+  ['Sharpie', 'sharpie', 'display', W('300 400 700 800 900')],
+  ['Stardom', 'stardom', 'display', W('400')],
+  ['Striper', 'striper', 'display', W('400')],
+  ['Styro', 'styro', 'display', W('200 300 400 500 600 700 800 900')],
+  ['Supreme', 'supreme', 'sans', W('100 200 300 400 500 700 800')],
+  ['Switzer', 'switzer', 'sans', W('100 200 300 400 500 600 700 800 900')],
+  ['Synonym', 'synonym', 'sans', W('200 300 400 500 600 700')],
+  ['Tabular', 'tabular', 'sans', W('300 400 500 600 700')],
+  ['Tanker', 'tanker', 'sans', W('400')],
+  ['Technor', 'technor', 'sans', W('200 300 400 500 600 700 900')],
+  ['Telma', 'telma', 'script', W('300 400 500 700 900')],
+  ['Trench Slab', 'trench-slab', 'serif', W('300 400 500 600 700')],
+  ['Zina', 'zina', 'display', W('400')],
+  ['Zodiak', 'zodiak', 'serif', W('100 300 400 700 800 900')],
+].map(([name, slug, style, weights]) => ({ name, style, weights, slug }));
+FONTS.push(...FONTSHARE);
+
 export const FONT_BY_NAME = new Map(FONTS.map((f) => [f.name, f]));
 export const ALWAYS_FOR_SANS = ['Inter', 'Roboto', 'Open Sans', 'Poppins', 'Montserrat'];
 export const nearestWeight = (font, w) =>
   font.weights.reduce((a, b) => (Math.abs(b - w) < Math.abs(a - w) ? b : a));
-export const googleLink = (name) => 'https://fonts.google.com/specimen/' + name.replaceAll(' ', '+');
+// Fontshare fonts have a "slug". All others are Google Fonts.
+export const source = (font) => (font.slug ? 'Fontshare' : 'Google Fonts');
+export const downloadLink = (font) => (font.slug
+  ? `https://www.fontshare.com/fonts/${font.slug}`
+  : `https://fonts.google.com/specimen/${font.name.replaceAll(' ', '+')}`);
+export const cssLink = (font, weight) => (font.slug
+  ? `https://api.fontshare.com/v2/css?f[]=${font.slug}@${weight}&display=swap`
+  : `https://fonts.googleapis.com/css2?family=${font.name.replaceAll(' ', '+')}:wght@${weight}&display=swap`);
